@@ -133,11 +133,18 @@ for (const [name, c] of Object.entries(COVERS)) {
         }
       }
     }
-    const rects = [...flame.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"\/>/g)];
-    const fs = 5;
-    for (const m of rects) {
-      g2.fillStyle = m[5];
-      g2.fillRect(Math.round(w / 2 - 8 * fs) + +m[1] * fs, cy - 92 + +m[2] * fs, +m[3] * fs, +m[4] * fs);
+    // (The logo 75 pixels tall in whole pixels a cell, its outline centred, its foot 12 pixels over the name.)
+    const rects = [...flame.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"\/>/g)].map((m) => ({
+      x: +m[1], y: +m[2], w: +m[3], h: +m[4], c: m[5],
+    }));
+    const x0 = Math.min(...rects.map((r) => r.x));
+    const x1 = Math.max(...rects.map((r) => r.x + r.w));
+    const y0 = Math.min(...rects.map((r) => r.y));
+    const y1 = Math.max(...rects.map((r) => r.y + r.h));
+    const fs = Math.max(1, Math.round(75 / (y1 - y0)));
+    for (const r of rects) {
+      g2.fillStyle = r.c;
+      g2.fillRect(Math.round(w / 2 - ((x0 + x1) / 2) * fs) + r.x * fs, cy - 12 - y1 * fs + r.y * fs, r.w * fs, r.h * fs);
     }
     g2.font = '32px "Press Start 2P"';
     g2.textBaseline = 'top';

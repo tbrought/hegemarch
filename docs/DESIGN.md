@@ -1448,12 +1448,19 @@ Measured with `npm run simulate` and `npm run balance:passive`. Speeds are ½×,
 
 ### The website
 
-**The icon** of the site and of the game is the flame: the game's ember drawn on a 16×16 grid in its
-own palette (red at the edge, ember, gold, white-hot at the heart), on a dark tile with rounded
-corners. `npm run favicon` (`scripts/favicon.mjs`) writes it as `site/favicon.svg`, as `favicon.ico`
-(16, 32 and 48 pixels), as the 180-pixel icon a phone puts on its home screen, and into the address
-of the icon inside the game's own page. (It was an 8×8 orange diamond with a gold middle, made before
-the game had a look of its own.)
+**The icon** of the site and of the game is a crown with a flame rising out of it, in the game's own
+palette (the flame red at the edge, ember, white-hot at the heart; the crown gold, its jewels and band
+wine), on a dark tile with rounded corners. The logo is on a 32×32 grid (drawn with PixelLab, then
+cleaned by hand), and the same is drawn again by hand on 16×16 for the icon of a tab, where the logo
+halved goes soft. `npm run favicon` (`scripts/favicon.mjs`, which holds both drawings as rows of
+letters) writes the logo as `site/favicon.svg`, both in `favicon.ico` (16 and 48 pixels from the small
+one, 32 and 64 from the logo, so a browser takes the sharp one its screen wants; the pages link only
+the `.ico`, since a browser given an SVG would halve the logo instead), the 180-pixel icon a phone puts
+on its home screen, and both, as an `.ico`, into the address of the icon inside the game's own page.
+`scripts/logo.mjs` draws the logo at 800 pixels for a profile picture, and the banner, the covers, the
+Shorts' thumbnails and the trailer take it from `site/favicon.svg`. (It was the flame alone, a 16×16
+ember, which read as any fire; before that, an 8×8 orange diamond with a gold middle, made before the
+game had a look of its own.)
 
 The landing page (hegemarch.com) is built from the game's code (`src/site/`), so it shows the game
 and not pictures of it, and it cannot drift from the rules.

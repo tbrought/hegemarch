@@ -25,7 +25,7 @@ const TAGS = {
 };
 const TAG = process.env.TAG;
 const tagline = TAGS[TAG ?? 'c'];
-const flame = fs.readFileSync('site/favicon.svg', 'utf8').replace(/<rect width="16" height="16"[^>]*\/>/, '');
+const flame = fs.readFileSync('site/favicon.svg', 'utf8').replace(/<rect width="\d+" height="\d+"[^>]*\/>/, '');
 
 const { browser, page, errors } = await openBrowser({ viewport: { width: W, height: H }, context: { deviceScaleFactor: 1 } });
 await page.goto(DEV_URL);

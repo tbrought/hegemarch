@@ -609,6 +609,8 @@ const FONT = '"Press Start 2P", monospace';
 const flame = [...flameSvg.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"\/>/g)].map((m) => ({
   x: +m[1], y: +m[2], w: +m[3], h: +m[4], c: m[5],
 }));
+/** The cells a side of the logo's grid (its viewBox). */
+const flameGrid = Number(/viewBox="0 0 (\d+)/.exec(flameSvg)?.[1] ?? 16);
 
 /** A line, outlined in the night so that it reads over anything. */
 function line(text: string, x: number, y: number, size: number, color: string, shadow = false) {
@@ -629,7 +631,9 @@ function line(text: string, x: number, y: number, size: number, color: string, s
   ctx.fillText(text, left, y);
 }
 
-function drawFlame(x: number, y: number, scale: number) {
+/** The logo (the crown and its flame) in a square `size` pixels a side, at `x`, `y`. */
+function drawFlame(x: number, y: number, size: number) {
+  const scale = size / flameGrid;
   for (const r of flame) {
     ctx.fillStyle = r.c;
     ctx.fillRect(x + r.x * scale, y + r.y * scale, r.w * scale, r.h * scale);
@@ -720,7 +724,7 @@ function wordsNow(cue: TextCue, t: number, how: 'story' | 'type' | 'now', clock:
     const since = t - cue.at;
     const cy = Math.round(H * (cue.y ?? 0.46));
     const big = W < 400 ? 24 : 32;
-    drawFlame(W / 2 - 32, cy - 72, 4);
+    drawFlame(W / 2 - 32, cy - 72, 64);
     if (since < 0.7) {
       const k = since / 0.7;
       const r = 20 + k * 70;
